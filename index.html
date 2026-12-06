@@ -23,16 +23,22 @@
         <a href="#timeline">Our timeline</a>
         <a href="#memories">Photo album</a>
       </nav>
-      <button
-        class="music-toggle"
-        id="music-toggle"
-        type="button"
-        aria-label="Play our little soundtrack"
-        aria-pressed="false"
-      >
-        <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="music-label">A little music</span>
-      </button>
+      <details class="music-player">
+        <summary class="music-toggle" aria-label="Open Spotify player for Photograph by Ed Sheeran">
+          <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="music-label">Photograph <span class="music-artist">· Ed Sheeran</span></span>
+        </summary>
+        <div class="music-popover">
+          <iframe
+            class="spotify-player"
+            src="https://open.spotify.com/embed/track/1HNkqx9Ahdgi1Ixy2xkKkL"
+            title="Photograph by Ed Sheeran on Spotify"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+      </details>
     </header>
 
     <main>
@@ -320,6 +326,5 @@
       </div>
     </dialog>
 
-    <p class="sr-only" id="music-status" aria-live="polite"></p>
   </body>
 </html>

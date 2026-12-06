@@ -74,7 +74,7 @@ button {
   align-items: center;
   gap: 9px;
   color: #f4e3d6;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.18em;
   white-space: nowrap;
@@ -117,16 +117,47 @@ button {
   background: transparent;
   color: #f8ece4;
   cursor: pointer;
-  font-size: 10px;
+  font-size: 11px;
   transition: background 180ms ease, color 180ms ease;
   white-space: nowrap;
+  list-style: none;
+}
+
+.music-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.music-player {
+  position: relative;
+  flex: 0 0 auto;
 }
 
 .music-toggle:hover,
 .music-toggle:focus-visible,
-.music-toggle[aria-pressed="true"] {
+.music-player[open] .music-toggle {
   background: #f4e3d6;
   color: var(--rose-dark);
+}
+
+.music-popover {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 12px);
+  right: 0;
+  width: min(352px, calc(100vw - 24px));
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper-light);
+  box-shadow: 0 14px 36px rgba(45, 33, 31, 0.2);
+}
+
+.spotify-player {
+  display: block;
+  width: 100%;
+  height: 152px;
+  border: 0;
+  border-radius: 10px;
 }
 
 .music-bars {
@@ -148,15 +179,15 @@ button {
   height: 11px;
 }
 
-.music-toggle[aria-pressed="true"] .music-bars i {
+.music-player[open] .music-bars i {
   animation: music-wave 700ms ease-in-out infinite alternate;
 }
 
-.music-toggle[aria-pressed="true"] .music-bars i:nth-child(2) {
+.music-player[open] .music-bars i:nth-child(2) {
   animation-delay: 180ms;
 }
 
-.music-toggle[aria-pressed="true"] .music-bars i:nth-child(3) {
+.music-player[open] .music-bars i:nth-child(3) {
   animation-delay: 350ms;
 }
 
@@ -212,7 +243,7 @@ button {
 .hero-photo figcaption > span:first-child,
 .place-index,
 .site-footer {
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.18em;
 }
@@ -311,7 +342,7 @@ p {
 }
 
 .hero-date-stamp span:last-child {
-  font-size: 7px;
+  font-size: 8px;
   letter-spacing: 0.1em;
 }
 
@@ -381,7 +412,7 @@ p {
 .hero-photo figcaption > span:first-child {
   color: var(--gold);
   font-family: var(--sans);
-  font-size: 7px;
+  font-size: 8px;
   font-style: normal;
 }
 
@@ -393,7 +424,7 @@ p {
   align-items: center;
   gap: 11px;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-decoration: none;
@@ -632,7 +663,7 @@ p {
 .timeline-date {
   grid-column: 1 / -1;
   color: var(--rose);
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.15em;
 }
@@ -709,7 +740,7 @@ p {
 .place-index {
   margin-bottom: 20px;
   color: var(--sage);
-  font-size: 7px;
+  font-size: 8px;
 }
 
 .place-card strong {
@@ -766,7 +797,7 @@ p {
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  font-size: 9px;
+  font-size: 10px;
   transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
@@ -835,7 +866,7 @@ p {
 
 .memory-meta {
   color: var(--sage);
-  font-size: 7px;
+  font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -843,7 +874,7 @@ p {
 
 .memory-place {
   color: var(--rose);
-  font-size: 7px;
+  font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -939,7 +970,7 @@ p {
   padding: 0 clamp(20px, 5.3vw, 82px);
   background: #2d211f;
   color: #d6c3b9;
-  font-size: 7px;
+  font-size: 8px;
 }
 
 .site-footer b {
@@ -997,7 +1028,7 @@ p {
 
 .dialog-caption span {
   color: #e0b69e;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -1065,7 +1096,7 @@ p {
 
   .wordmark {
     gap: 6px;
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: 0.12em;
   }
 
@@ -1078,16 +1109,17 @@ p {
   }
 
   .main-nav a {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .music-toggle {
-    width: 35px;
+    width: auto;
     min-height: 35px;
-    padding: 0;
+    padding: 0 9px;
+    font-size: 10px;
   }
 
-  .music-toggle #music-label {
+  .music-artist {
     display: none;
   }
 
@@ -1105,7 +1137,7 @@ p {
   .eyebrow {
     gap: 7px;
     margin-bottom: 22px;
-    font-size: 7px;
+    font-size: 8px;
   }
 
   .eyebrow-heart {
@@ -1134,7 +1166,7 @@ p {
   }
 
   .hero-date-stamp span {
-    font-size: 6px;
+    font-size: 8px;
   }
 
   .hero-photo {
@@ -1156,13 +1188,13 @@ p {
   }
 
   .hero-photo figcaption > span:first-child {
-    font-size: 6px;
+    font-size: 8px;
   }
 
   .scroll-cue {
     bottom: 19px;
     left: 22px;
-    font-size: 7px;
+    font-size: 8px;
   }
 
   .section-shell {
@@ -1177,7 +1209,7 @@ p {
 
   .section-marker {
     margin-bottom: 27px;
-    font-size: 7px;
+    font-size: 8px;
   }
 
   .letter-layout {
@@ -1284,7 +1316,7 @@ p {
 
   .place-index {
     margin-bottom: 15px;
-    font-size: 6px;
+    font-size: 8px;
   }
 
   .place-card strong {
@@ -1292,7 +1324,7 @@ p {
   }
 
   .place-card > span:nth-of-type(2) {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .places-footnote {
@@ -1317,7 +1349,7 @@ p {
     flex: 0 0 auto;
     min-height: 31px;
     padding: 0 11px;
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .memory-grid {
@@ -1340,7 +1372,7 @@ p {
 
   .memory-meta,
   .memory-place {
-    font-size: 6px;
+    font-size: 8px;
   }
 
   .memory-caption p {
@@ -1369,7 +1401,7 @@ p {
     min-height: 54px;
     padding-right: 16px;
     padding-left: 16px;
-    font-size: 6px;
+    font-size: 8px;
     letter-spacing: 0.1em;
   }
 
@@ -1394,7 +1426,7 @@ p {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 440px) {
   .wordmark span:last-child {
     display: none;
   }
@@ -1404,7 +1436,7 @@ p {
   }
 
   .main-nav a {
-    font-size: 8px;
+    font-size: 9px;
   }
 }
 
